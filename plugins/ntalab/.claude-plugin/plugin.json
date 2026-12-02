@@ -1,13 +1,13 @@
 {
-  "name": "astrolabe",
-  "version": "0.6.2-dev",
-  "description": "Luồng làm tính năng chạy được ngay sau khi cài, không cần repo trung tâm hay file cấu hình trong repo: flow dẫn luồng, why chốt có nên làm, spec-check soát spec, setup kiểm Orrery và luật duyệt, help trả lời nên dùng gì. finolabs-vibecode, pstack và skill của Matt Pocock là đồng hành tuỳ chọn.",
+  "name": "ntalab",
+  "version": "0.7.0-dev.4",
+  "description": "Luồng làm tính năng: plan local tương thích AgentKit, bản công bố Orrery có revision, why chốt giá trị, spec-check soát yêu cầu, setup kiểm luật và help dẫn bước tiếp theo. Các bộ đồng hành là tùy chọn.",
   "author": {
     "name": "LiamPham98",
     "url": "https://github.com/LiamPham98"
   },
-  "homepage": "https://github.com/LiamPham98/astrolabe",
-  "repository": "https://github.com/LiamPham98/astrolabe",
+  "homepage": "https://github.com/nta-jeremy/ntalab",
+  "repository": "https://github.com/nta-jeremy/ntalab",
   "license": "MIT",
   "keywords": [
     "workflow",
@@ -25,7 +25,7 @@
     "docs_backend": {
       "type": "string",
       "title": "Nơi lưu tài liệu",
-      "description": "orrery: tài liệu tính năng và luật duyệt là note trong Orrery (cần MCP của Orrery). local: file trong thư mục dữ liệu của plugin trên máy này.",
+      "description": "local: dùng file plan trong worktree; orrery: công bố thêm revision lên Orrery. Luật dùng chung ở backend đã chọn.",
       "options": [
         "local",
         "orrery"
@@ -37,6 +37,11 @@
       "title": "Space Orrery",
       "description": "Space Orrery dùng khi nơi lưu là orrery.",
       "default": "personal"
+    },
+    "workspace_id": {
+      "type": "string",
+      "title": "Khóa workspace dùng chung",
+      "description": "Một segment chữ thường, số, - hoặc _. Dùng cùng khóa trên các máy cộng tác; để trống thì tạo khóa từ đường dẫn workspace chuẩn hóa."
     }
   }
 }

@@ -1,16 +1,16 @@
 {
-  "name": "astrolabe",
+  "name": "ntalab",
   "owner": {
-    "name": "LiamPham98",
-    "url": "https://github.com/LiamPham98"
+    "name": "nta-jeremy",
+    "url": "https://github.com/nta-jeremy"
   },
-  "description": "Plugin astrolabe: luồng làm tính năng cho Claude Code, cài thẳng từ GitHub.",
+  "description": "Plugin ntalab: luồng làm tính năng cho Claude Code, cài thẳng từ GitHub.",
   "plugins": [
     {
-      "name": "astrolabe",
-      "source": "./plugins/astrolabe",
-      "description": "Luồng làm tính năng chạy được ngay sau khi cài, không cần repo trung tâm hay file cấu hình trong repo: flow dẫn luồng, why chốt có nên làm, spec-check soát spec, setup kiểm Orrery và luật duyệt, help trả lời nên dùng gì. finolabs-vibecode, pstack và skill của Matt Pocock là đồng hành tuỳ chọn.",
-      "homepage": "https://github.com/LiamPham98/astrolabe",
+      "name": "ntalab",
+      "source": "./plugins/ntalab",
+      "description": "Luồng làm tính năng: plan local tương thích AgentKit, bản công bố Orrery có revision, why chốt giá trị, spec-check soát yêu cầu, setup kiểm luật và help dẫn bước tiếp theo. Các bộ đồng hành là tùy chọn.",
+      "homepage": "https://github.com/nta-jeremy/ntalab",
       "license": "MIT"
     }
   ]

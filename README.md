@@ -1,41 +1,42 @@
-# astrolabe
+# ntalab
 
-Luồng làm tính năng cho Claude Code, đóng gói thành một plugin. Cài xong là dùng được: không cần repo trung tâm, không ghi file cấu hình nào vào repo dự án, không bắt buộc cài thêm plugin nào. Lệnh gõ `/astrolabe:<skill>`.
+Luồng làm tính năng cho Claude Code, đóng gói thành một plugin. Không cần repo trung tâm, không ghi cấu hình ntalab vào repo, không bắt buộc cài bộ đồng hành. Plan và tài liệu tính năng là file trong worktree để AgentKit dùng trực tiếp; Orrery là bản công bố có revision khi được chọn. Lệnh gõ `/ntalab:<skill>`.
 
 | Skill | Dùng khi |
 |---|---|
-| `/astrolabe:flow` | Bắt đầu hoặc làm tiếp một tính năng: điều phối, có nên làm, hiểu yêu cầu, thiết kế, lặp từng MR, sau ra mắt |
-| `/astrolabe:why` | Chốt tính năng có đáng làm không, làm để đạt gì, lấy gì để biết là đúng |
-| `/astrolabe:spec-check` | Soát spec trước khi thiết kế, chấm checklist sẵn sàng |
-| `/astrolabe:setup` | Kiểm cấu hình, Orrery, luật duyệt và bộ đồng hành; tạo luật từ mẫu |
-| `/astrolabe:help` | Hỏi đang ở bước nào, gõ gì tiếp, dùng skill nào |
+| `/ntalab:flow` | Bắt đầu hoặc làm tiếp một tính năng: điều phối, có nên làm, hiểu yêu cầu, thiết kế, lặp từng MR, sau ra mắt |
+| `/ntalab:why` | Chốt tính năng có đáng làm không, làm để đạt gì, lấy gì để biết là đúng |
+| `/ntalab:spec-check` | Soát spec trước khi thiết kế, chấm checklist sẵn sàng |
+| `/ntalab:setup` | Kiểm cấu hình, Orrery, luật duyệt và bộ đồng hành; tạo luật từ mẫu |
+| `/ntalab:help` | Hỏi đang ở bước nào, gõ gì tiếp, dùng skill nào |
 
 ## Cài đặt
 
 ```bash
-claude plugin marketplace add LiamPham98/astrolabe
+claude plugin marketplace add nta-jeremy/ntalab
 ```
 
 ```bash
-claude plugin install astrolabe@astrolabe
+claude plugin install ntalab@ntalab
 ```
 
-Khi bật plugin, Claude Code hỏi ba giá trị cấu hình (sửa lại được trong `/config`, mục plugin `astrolabe`):
+Khi bật plugin, Claude Code hỏi cấu hình (sửa lại trong `/config`, mục plugin `ntalab`):
 
 | Khoá | Ý nghĩa | Mặc định |
 |---|---|---|
 | `workspace_root` | Thư mục chứa các repo làm việc chung, ví dụ `~/code`. Mọi repo git trong đó là một workspace | thư mục cha của repo đang mở |
-| `docs_backend` | `orrery`: tài liệu và luật duyệt là note trong Orrery. `local`: file trong thư mục dữ liệu của plugin trên máy | `local` |
-| `orrery_space` | Space Orrery dùng khi `docs_backend` là `orrery` | `personal` |
+| `docs_backend` | `local`: dùng file; `orrery`: công bố thêm lên Orrery. Plan luôn là file trong worktree | `local` |
+| `orrery_space` | Space Orrery; setup resolve slug và quyền thật | `personal` |
+| `workspace_id` | Khóa dùng chung giữa các máy, một segment chữ thường/số/`-`/`_`. Để trống thì mỗi đường dẫn workspace có khóa riêng | khóa theo đường dẫn chuẩn hóa |
 
-Rồi mở phiên Claude Code mới trong một repo và gõ `/astrolabe:setup` để kiểm và tạo luật duyệt từ mẫu. Plugin tự cập nhật khi repo này tăng `version`.
+Rồi mở phiên Claude Code mới trong một repo và gõ `/ntalab:setup` để kiểm và tạo luật duyệt từ mẫu. Plugin tự cập nhật khi repo này tăng `version`.
 
 ## Luồng
 
 ```
-0  Điều phối         /astrolabe:flow     cấu hình, repo chạm tới, luật, preset + công tắc, biên lai
-1  Có nên làm không? astrolabe:why       (tuỳ chọn)  ── Dừng: chốt có làm
-2  Hiểu yêu cầu      hỏi làm rõ → spec → astrolabe:spec-check
+0  Điều phối         /ntalab:flow     cấu hình, repo chạm tới, luật, preset + công tắc, biên lai
+1  Có nên làm không? ntalab:why       (tuỳ chọn)  ── Dừng: chốt có làm
+2  Hiểu yêu cầu      hỏi làm rõ → spec → ntalab:spec-check
                                          (tuỳ chọn)  ── Dừng: duyệt spec
 3  Thiết kế          thiết kế (+ phản biện, máy trạng thái)
                                          (tuỳ chọn)  ── Dừng: chốt thiết kế
@@ -53,30 +54,56 @@ Rồi mở phiên Claude Code mới trong một repo và gõ `/astrolabe:setup` 
 - medium: bật `unclear`, `cross`;
 - large: bật `why`, `unclear`, `multi`, `cross`, `contest`, `state`, `repo`.
 
-Người làm vẫn chỉnh từng công tắc. Chi tiết trong [`plugins/astrolabe/skills/flow/SKILL.md`](plugins/astrolabe/skills/flow/SKILL.md); bảng tóm tắt ở [`docs/cheat-sheet.md`](docs/cheat-sheet.md).
+Người làm vẫn chỉnh từng công tắc. Chi tiết trong [`plugins/ntalab/skills/flow/SKILL.md`](plugins/ntalab/skills/flow/SKILL.md); bảng tóm tắt ở [`docs/cheat-sheet.md`](docs/cheat-sheet.md).
 
 ```
-/astrolabe:flow large mở lại kỳ đã khóa
+/ntalab:flow large mở lại kỳ đã khóa
 ```
 
 **Tính năng nhiều repo**: mở phiên ở một repo, hoặc ở thư mục `workspace_root`; flow hỏi tính năng chạm repo nào. Repo nằm ngoài thư mục phiên thì thêm bằng `/add-dir <đường dẫn>`.
 
-## Nơi lưu tài liệu
+## Nơi lưu tài liệu và AgentKit
 
-Tài liệu tính năng và luật duyệt không nằm trong repo dự án. Bố cục giống nhau ở cả hai nơi lưu:
+**File local là bản thực thi; Orrery là bản công bố.** Trong mỗi worktree:
 
-```
-_workspace/
-├─ rules.md                 luật duyệt chung
-└─ features/<slug>/         tính năng nhiều repo
-<repo>/
-├─ rules.md                 luật duyệt riêng của repo
-├─ GLOSSARY.md, adr/        thuật ngữ, ADR
-└─ features/<slug>/         flow.md, why.md, spec.md, issues/, spec-check.md, decisions.md
+```text
+plans/<date>-<issue>-<slug>/
+  plan.md, phase-01-<slug>.md
+  flow.md, why.md, spec.md, spec-check.md, decisions.md
+  issues/, reports/, handoffs/, context/
+  .ntalab-sync.json
 ```
 
-- `orrery`: note trong Orrery (dịch vụ lưu note qua MCP), space `orrery_space`. Luật, thuật ngữ và ADR đổi qua changeset. Phiên không có Orrery thì ghi tạm vào thư mục dữ liệu của plugin, phiên sau đồng bộ lên.
-- `local`: file trong thư mục dữ liệu của plugin (`~/.claude/plugins/data/astrolabe-…/`). Chỉ có trên máy này; gỡ plugin là mất, trừ khi gỡ với `--keep-data`.
+Tôn trọng `paths.plans` và cách đặt tên đã có. Skill nhận đường dẫn tuyệt đối
+tới `plan.md`, cùng spec khi có. Dùng `ak plan use` để pin theo worktree;
+index/task runtime chỉ dựng từ file. `ak-handoff --output` ghi trong thư mục plan.
+Không dùng symlink ra kho ngoài repo. Không có AgentKit vẫn dùng cùng file.
+
+Repo không commit plan thì exclude local đúng thư mục plan mới, không ignore
+toàn bộ plans hay untrack file có sẵn. Checkpoint chứa bản nền và pending request,
+không được commit/công bố. Helper tự exclude checkpoint/lock/file tạm bằng
+info/exclude local dù repo commit plan; đã tracked thì dừng để xử lý riêng,
+không tự đổi index. Gỡ plugin không xóa plan trong worktree.
+
+Với Orrery, note nằm dưới
+`ntalab/<workspace-id>/<repo hoặc _workspace>/features/<plan-id>/`. Plan nhiều repo
+có một repo điều phối và plan thực thi riêng trong từng repo. Luật dùng chung,
+glossary và ADR nằm dưới `ntalab/<workspace-id>/_workspace/` hoặc `<repo>/`;
+local-only lưu phần dùng chung trong dữ liệu plugin với cùng namespace.
+
+Checkpoint v2 bind đích riêng cho từng file: flow/spec điều phối dưới
+`_workspace`, plan/phase dưới repo tương ứng. Vẫn chặn đổi đích của cùng file;
+đọc được v1 và giữ baseline/pending khi nâng định dạng.
+
+Helper trong plugin so sánh với checkpoint: local đổi thì công bố bằng CAS
+revision; remote đổi thì nhận về khi local chưa đổi; hai bên đổi khác nhau thì
+dừng đối chiếu. Chỉ checkpoint sau response thành công; mất kết nối không tạo
+lại note, không xóa file local sau sync. Shared/org sửa luật và glossary/ADR qua
+changeset; agent không tự duyệt. Bản personal dùng ngoại lệ được người làm xác nhận.
+
+Thiết kế, lệnh, migration không xóa nguồn và giới hạn chứng minh ở
+[`docs/document-storage.md`](docs/document-storage.md). Khi cài từ marketplace,
+skill flow đã chứa toàn bộ giao thức cần chạy, không phụ thuộc thư mục docs này.
 
 Chưa có luật nào thì flow dùng mẫu 6 việc luôn cần người duyệt: sửa hoặc xoá dữ liệu đã chốt, công thức ảnh hưởng tới tiền, phân quyền, AI ra quyết định thay người, xuất dữ liệu cá nhân, gửi thông báo hàng loạt.
 
@@ -94,7 +121,20 @@ Nguồn, giấy phép và skill luồng dùng của từng bộ ghi trong [`UPST
 
 ## Sửa plugin
 
-Fork repo này, sửa trong `plugins/astrolabe/`, rồi thử bằng `claude --plugin-dir plugins/astrolabe`. Sửa xong thì tăng `version` trong `plugins/astrolabe/.claude-plugin/plugin.json`, để máy cài từ GitHub nhận bản mới.
+Fork repo này, sửa trong `plugins/ntalab/`, rồi thử bằng `claude --plugin-dir plugins/ntalab`. Sửa xong thì tăng `version` trong `plugins/ntalab/.claude-plugin/plugin.json`, để máy cài từ GitHub nhận bản mới.
+
+Kiểm chứng local:
+
+```bash
+uv venv .venv
+uv pip install --python .venv/bin/python -r requirements-dev.txt
+.venv/bin/python -m pytest tests -q
+claude plugin validate plugins/ntalab
+```
+
+Property tests và kiểm hết các lớp tương đương nội dung của bộ quyết định chạy
+offline. Chúng không thay integration test server Orrery hay chứng minh LLM luôn
+tuân thủ prompt. Danh mục lỗi lịch sử: [`docs/verification.md`](docs/verification.md).
 
 ## Còn treo
 

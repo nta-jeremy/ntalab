@@ -3,3 +3,7 @@
 .claude/settings.local.json
 # Cấu hình Claude Code riêng của từng máy khi mở phiên ở repo này.
 .claude/settings.json
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/

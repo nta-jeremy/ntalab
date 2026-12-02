@@ -1,20 +1,20 @@
 ---
 name: spec-check
-description: Soát spec của một tính năng trước khi thiết kế (trùng, mâu thuẫn, không đo được, số lệch, thiếu nghiệm thu, lỗ hổng, thuật ngữ lệch) và chấm checklist sẵn sàng. Chỉ đọc, không sửa spec. Dùng khi astrolabe:flow tới cuối giai đoạn 2, hoặc khi gõ /astrolabe:spec-check.
+description: Soát spec của một tính năng trước khi thiết kế (trùng, mâu thuẫn, không đo được, số lệch, thiếu nghiệm thu, lỗ hổng, thuật ngữ lệch) và chấm checklist sẵn sàng. Chỉ đọc, không sửa spec. Dùng khi ntalab:flow tới cuối giai đoạn 2, hoặc khi gõ /ntalab:spec-check.
 ---
 
 # spec-check: soát spec trước khi thiết kế
 
-Đọc spec cùng các file đi kèm, tìm lỗi khiến thiết kế hoặc code phải làm lại, rồi chấm checklist sẵn sàng. Bước này **chỉ đọc**: không sửa spec, không sửa quyết định. Mọi phát hiện trả về cho astrolabe:flow để đưa lại vào grill hoặc to-spec.
+Đọc spec cùng các file đi kèm, tìm lỗi khiến thiết kế hoặc code phải làm lại, rồi chấm checklist sẵn sàng. Bước này **chỉ đọc**: không sửa spec, không sửa quyết định. Mọi phát hiện trả về cho ntalab:flow để đưa lại vào grill hoặc to-spec.
 
 Cấu trúc tham khảo bước soát và checklist sẵn sàng của vibebiz (finolabs/vibebiz), viết lại cho team kỹ thuật.
 
 ## Đầu vào
 
-- `flow.md` trong thư mục tính năng, và spec theo đường dẫn ghi trong đó. Thư mục tính năng nằm ở nơi lưu theo `docs_backend`; cách đọc ghi theo mục "Nơi lưu tài liệu" trong skill `astrolabe:flow`.
+- `flow.md` cạnh `plan.md` local, và spec theo đường dẫn ghi trong đó. Cả hai backend dùng file làm bản thực thi; đọc ghi theo mục "Nơi lưu tài liệu" trong `ntalab:flow`. Chưa có spec thì trả "không áp dụng", không tạo spec để có thứ soát.
 - `why.md`, `decisions.md` của tính năng, nếu có.
 - Thuật ngữ: `<repo>/GLOSSARY.md` (hoặc `GLOSSARY-MAP.md` trỏ tới từng context) ở nơi lưu, cùng `GLOSSARY.md` trong repo nếu còn bản chưa đưa về nơi lưu. Gọi chung là `GLOSSARY.md` ở dưới.
-- Luật duyệt áp cho tính năng: `_workspace/rules.md` cùng `<repo>/rules.md` của mỗi repo tính năng chạm tới, theo mục "Luật duyệt" trong skill `astrolabe:flow`.
+- Luật duyệt áp cho tính năng: `_workspace/rules.md` cùng `<repo>/rules.md` của mỗi repo trong namespace `ntalab/<workspace-id>/`, theo `ntalab:flow`. Snapshot context phải có nguồn/revision, không coi draft changeset là luật đã duyệt.
 
 ## 1. Lập danh mục trước
 
@@ -67,4 +67,4 @@ Ghi `spec-check.md` vào thư mục tính năng (đường dẫn trong `flow.md`
 - **Phát hiện**: mỗi phát hiện một dòng gồm mã (ví dụ `X-02`), mức, chỗ (file và mục), điều sai, và câu cần hỏi để sửa, viết sẵn để đưa vào grill hoặc to-spec.
 - **Checklist**: 12 mục, đạt hay không, kèm ghi chú.
 
-Trả kết quả cho astrolabe:flow. Không tự sửa spec, kể cả lỗi câu chữ.
+Trả kết quả cho ntalab:flow. Không tự sửa spec, kể cả lỗi câu chữ.

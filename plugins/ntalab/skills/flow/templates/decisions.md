@@ -15,6 +15,7 @@ Loại:
   design         quyết định thiết kế ở cửa chốt thiết kế
   review-risk    rủi ro chấp nhận khi review-gate hết 2 vòng
   rule-conflict  tính năng đụng việc trong file luật và cách xử lý
+  rules-change   thay đổi luật đã được yêu cầu và duyệt
   launch-review  kết quả đọc chỉ số sau ra mắt: giữ, chỉnh hay gỡ
   supersede      thay một quyết định cũ (điền supersedes)
 
@@ -23,7 +24,7 @@ Mẫu (chép xuống dưới mục cuối):
 ## D-### — <tiêu đề ngắn>
 
 - ngày: YYYY-MM-DD
-- loại: answer | dismissed-risk | design | review-risk | rule-conflict | launch-review | supersede
+- loại: answer | dismissed-risk | design | review-risk | rule-conflict | rules-change | launch-review | supersede
 - nội dung: <quyết định gì>
 - lý do: <vì sao>
 - supersedes: <D-### hoặc bỏ dòng này>
